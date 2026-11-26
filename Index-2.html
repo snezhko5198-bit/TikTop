@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikTop Ty — всё нашумевшее из ТикТока</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0d0518;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* неоновое свечение фона */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -150px; left: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(160, 60, 255, 0.35), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -150px; right: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(60, 255, 160, 0.3), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      background: rgba(20, 10, 40, 0.75);
+      border: 1px solid rgba(170, 80, 255, 0.4);
+      box-shadow: 0 0 40px rgba(140, 60, 255, 0.25), inset 0 0 40px rgba(60, 255, 160, 0.05);
+      border-radius: 22px;
+      padding: 44px 30px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .logo {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      text-shadow: 0 0 18px rgba(170, 80, 255, 0.9), 0 0 40px rgba(60, 255, 160, 0.4);
+    }
+    .logo .ty { color: #4dffa6; }
+    .logo .tiktop { color: #b56bff; }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.45;
+      margin-bottom: 26px;
+      color: #e8e0f5;
+    }
+    h2 .hl { color: #4dffa6; text-shadow: 0 0 12px rgba(77, 255, 166, 0.6); }
+
+    .services { text-align: left; margin-bottom: 30px; }
+
+    .service {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: rgba(160, 80, 255, 0.08);
+      border: 1px solid rgba(160, 80, 255, 0.25);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .service .icon { font-size: 22px; filter: drop-shadow(0 0 8px rgba(77,255,166,0.7)); }
+
+    .service b { display: block; font-size: 16px; margin-bottom: 3px; color: #cfa9ff; }
+    .service p { font-size: 13.5px; color: #a99cc2; line-height: 1.45; }
+
+    .btn {
+      display: block;
+      background: linear-gradient(90deg, #8a2be2, #00e589);
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 17px;
+      border-radius: 16px;
+      box-shadow: 0 0 25px rgba(138, 43, 226, 0.6), 0 0 25px rgba(0, 229, 137, 0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(138, 43, 226, 0.8), 0 0 35px rgba(0, 229, 137, 0.6);
+    }
+
+    .note {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #7d6f9c;
+    }
+    .note span { color: #4dffa6; font-weight: 600; }
+
+    @media (max-width: 420px) {
+      .card { padding: 34px 20px; }
+      .logo { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo"><span class="tiktop">TikTop</span> <span class="ty">Ty</span></div>
+
+    <h2>Всё нашумевшее из ТикТока — собранное в удобную библиотеку.<br><span class="hl">Без подписок на партнёров.</span></h2>
+
+    <div class="services">
+      <div class="service">
+        <span class="icon">🔥</span>
+        <div>
+          <b>Только хиты</b>
+          <p>Самое нашумевшее и залетевшее — в одном месте, без бесконечной ленты.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="icon">📚</span>
+        <div>
+          <b>Удобная библиотека</b>
+          <p>Всё разложено по категориям — находите нужное за секунды.</p>
+        </div>
+      </div>
+      <div class="service">
+        <span class="icon">🚫</span>
+        <div>
+          <b>Ноль обязательных подписок</b>
+          <p>Не нужно подписываться на партнёров и проходить лишние шаги.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Замените YourBotName на имя вашего бота -->
+    <a class="btn" href="https://t.me/YourBotName" id="goBtn">Открыть в Telegram →</a>
+
+    <p class="note">Автопереход в бота через <span id="timer">8</span> сек.</p>
+  </div>
+
+  <script>
+    // Авто-редирект на бота через 8 секунд
+    let seconds = 8;
+    const timerEl = document.getElementById('timer');
+
+    const countdown = setInterval(() => {
+      seconds--;
+      timerEl.textContent = seconds;
+      if (seconds <= 0) {
+        clearInterval(countdown);
+        window.location.href = 'https://t.me/YourBotName';
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
